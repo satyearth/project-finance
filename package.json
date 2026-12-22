@@ -7,7 +7,6 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
-    "fast": "next dev --turbo",
     "dev:fast": "next dev --turbo",
     "build": "next build",
     "start": "next start",
