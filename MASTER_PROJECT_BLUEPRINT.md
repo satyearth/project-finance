@@ -573,7 +573,7 @@ sequenceDiagram
 - **Remediation Status:** Initial audit source/dependency/ignore gaps were remediated without adding secrets or breaking builds; current security re-audit executed strictly read-only on source files and Git history (no source files modified, no files deleted, no Git history rewritten, nothing committed or pushed).
 - **Remaining Unknowns:**
   - Deep manual line-by-line review of vendored npm package source code inside `node_modules/`, historical `favicon.ico` binary bytes, and `.woff` binary font files.
-  - External GitHub repository privacy/branch-protection settings (`origin` at `satyearth/finance`) and Vercel project configuration (not inspectable locally).
+  - External GitHub repository privacy/branch-protection settings (`origin` at `satyearth/project-finance`) and Vercel project configuration (not inspectable locally).
   - Live interactive Chrome browser QA (`DevToolsActivePort` unavailable locally).
 - **GitHub Upload Readiness Assessment:** **`CONDITIONALLY_READY`** — Zero critical exposures, zero leaked secrets, zero PII in code or `MASTER_PROJECT_BLUEPRINT.md`, zero `npm audit` vulnerabilities, hardened `.gitignore`, and passing tests/lint/typecheck/build. Release to GitHub is conditional only on setting repo-local `git config user.email` to your GitHub noreply email before committing the pending working-tree changes (to prevent exposing global Gmail in new commit metadata), deciding whether historical commits `1–8` on `origin/main` require email scrubbing, and completing manual review of the uncommitted diff before commit/push.
 
