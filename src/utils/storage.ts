@@ -22,13 +22,13 @@ export const STORAGE_KEY_AMORTIZED = 'satyfinance_amortized_v2';
 export const STORAGE_KEY_MIGRATED = 'satyfinance_demo_cleared_v1';
 
 /** Canonical IDs from legacy sample data seeding — used for safe one-time migration */
-export const SAMPLE_TX_IDS = new Set([
+const SAMPLE_TX_IDS = new Set([
   'tx-01', 'tx-02', 'tx-03', 'tx-04', 'tx-05', 'tx-06', 'tx-07', 'tx-08', 'tx-09',
   'tx-10', 'tx-11', 'tx-12', 'tx-13', 'tx-14', 'tx-15', 'tx-16', 'tx-17', 'tx-18', 'tx-19',
 ]);
-export const SAMPLE_AMORT_IDS = new Set(['amort-01', 'amort-02', 'amort-03']);
+const SAMPLE_AMORT_IDS = new Set(['amort-01', 'amort-02', 'amort-03']);
 
-export interface StorageSnapshot {
+interface StorageSnapshot {
   transactions: Transaction[];
   monthlyBudgets: Record<string, number>;
   currency: CurrencyCode;
@@ -36,13 +36,13 @@ export interface StorageSnapshot {
   hadCorruptData: boolean;
 }
 
-export interface SanitizeResult<T> {
+interface SanitizeResult<T> {
   items: T[];
   skippedCount: number;
 }
 
 /** Returns true when every entry in the raw list is a known legacy sample transaction */
-export function isAllSampleData(txs: unknown[]): boolean {
+function isAllSampleData(txs: unknown[]): boolean {
   return (
     txs.length > 0 &&
     txs.every(
@@ -56,7 +56,7 @@ export function isAllSampleData(txs: unknown[]): boolean {
 }
 
 /** Returns true when every entry in the raw list is a known legacy sample amortized item */
-export function isAllSampleAmortized(items: unknown[]): boolean {
+function isAllSampleAmortized(items: unknown[]): boolean {
   return (
     items.length > 0 &&
     items.every(
@@ -155,7 +155,7 @@ export function sanitizeTransactions(
 /**
  * Validates and normalizes a single unknown amortized product item.
  */
-export function sanitizeAmortizedRecord(
+function sanitizeAmortizedRecord(
   raw: unknown,
   todayDateStr: string = getTodayDateString()
 ): AmortizedItem | null {

@@ -4,7 +4,7 @@ import { CATEGORIES, CATEGORY_LIST } from '@/constants/categories';
 /**
  * Result structure returned by natural language expense parser.
  */
-export interface ParsedExpense {
+interface ParsedExpense {
   /** Cleaned, title-cased item description */
   title: string;
   /** Numerical amount extracted from the input */

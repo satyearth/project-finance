@@ -69,10 +69,6 @@ body {
   padding-bottom: calc(0.5rem + env(safe-area-inset-bottom, 0px));
 }
 
-.pt-safe {
-  padding-top: env(safe-area-inset-top, 0px);
-}
-
 /* Global focus-visible indicator & tactile button feel */
 :focus-visible {
   outline: 1.5px solid #E65B3F;

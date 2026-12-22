@@ -72,7 +72,7 @@ export const CATEGORIES: Record<CategoryId, CategoryMeta> = {
 export const CATEGORY_LIST = Object.values(CATEGORIES);
 
 /** Valid category identifiers for runtime validation */
-export const VALID_CATEGORY_IDS: ReadonlySet<CategoryId> = new Set(
+const VALID_CATEGORY_IDS: ReadonlySet<CategoryId> = new Set(
   Object.keys(CATEGORIES) as CategoryId[]
 );
 
@@ -134,7 +134,7 @@ export const CURRENCIES: Record<CurrencyCode, CurrencyConfig> = {
 };
 
 /** Valid currency identifiers for runtime validation */
-export const VALID_CURRENCY_CODES: ReadonlySet<CurrencyCode> = new Set(
+const VALID_CURRENCY_CODES: ReadonlySet<CurrencyCode> = new Set(
   Object.keys(CURRENCIES) as CurrencyCode[]
 );
 

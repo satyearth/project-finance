@@ -51,7 +51,7 @@ import {
 /**
  * Aggregated statistics for a specific category within the selected month.
  */
-export interface CategoryStats {
+interface CategoryStats {
   category: CategoryId;
   total: number;
   count: number;

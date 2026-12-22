@@ -14,14 +14,14 @@ import {
   sanitizeTransactions,
 } from '@/utils/storage';
 
-export interface BackupExportInput {
+interface BackupExportInput {
   transactions: Transaction[];
   amortizedItems?: AmortizedItem[];
   monthlyBudgets?: Record<string, number>;
   currency?: CurrencyCode;
 }
 
-export interface ImportParseResult {
+interface ImportParseResult {
   success: boolean;
   data?: Transaction[];
   backup?: ImportedBackupData;

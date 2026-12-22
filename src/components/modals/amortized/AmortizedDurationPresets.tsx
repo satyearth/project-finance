@@ -3,7 +3,7 @@
 import React from 'react';
 
 /** Preset duration choices in months */
-export const DURATION_PRESETS = [
+const DURATION_PRESETS = [
   { label: '1 mo', months: 1 },
   { label: '2 mo', months: 2 },
   { label: '3 mo', months: 3 },
